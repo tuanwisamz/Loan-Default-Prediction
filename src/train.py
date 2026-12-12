@@ -1,16 +1,16 @@
 """Main script: load the data, compare and tune the models with cross-validation on the training set,
-then choose a decision threshold for the best model.
+choose a decision threshold for the best model, then check it once on the test set.
 
 The test set is kept aside and used once, at the end, to check the chosen model.
 
 Run from the project folder:  python src/train.py
 """
 import pandas as pd
-from sklearn.model_selection import GridSearchCV, StratifiedKFold, cross_val_predict, cross_validate
+from sklearn.model_selection import GridSearchCV, StratifiedKFold, cross_val_predict
 
-from config import CV_FOLDS, RANDOM_STATE, RECALL_TARGET, RESULTS_DIR
+from config import CV_FOLDS, PRECISION_TARGET, RANDOM_STATE, RECALL_TARGET, RESULTS_DIR, ROC_AUC_TARGET
 from data import clean_data, load_data, split_data
-from evaluate import SCORING, threshold_table
+from evaluate import SCORING, save_confusion_matrix, test_scores, threshold_table
 from features import build_pipeline
 from models import PARAM_GRIDS, get_models
 
@@ -58,6 +58,23 @@ def main():
     # The highest threshold that still catches enough defaulters
     chosen = thresholds[thresholds["recall"] >= RECALL_TARGET]["threshold"].max()
     print(f"Chosen threshold for {best_name}: {chosen}")
+
+    # ---- Step 3: check the chosen model ONCE on the test set ----
+    # Everything above used the training set only. Do not go back and change the model
+    # or the threshold after seeing these results, or the test set is no longer a fair check.
+
+    # Score the final model on the test set.
+    final_model = best_pipelines[best_name]
+    test_probabilities = final_model.predict_proba(X_test)[:, 1]
+    scores = test_scores(y_test, test_probabilities, chosen)
+    
+    targets = {"recall": RECALL_TARGET, "precision": PRECISION_TARGET, "roc_auc": ROC_AUC_TARGET}
+    test_table = pd.DataFrame({"test": scores, "target": pd.Series(targets)}).round(3)
+    test_table["met"] = test_table["test"] >= test_table["target"]
+    print(f"\nTest set scores for {best_name}:")
+    print(test_table)
+    test_table.to_csv(RESULTS_DIR / "test_results.csv")
+    save_confusion_matrix(y_test, test_probabilities, chosen, RESULTS_DIR / "confusion_matrix.png")
 
 
 # Runs main() only when this file is run directly, not when it is imported

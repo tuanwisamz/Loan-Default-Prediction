@@ -11,4 +11,7 @@ TARGET = "default"   # The column to predict (yes / no)
 TEST_SIZE = 0.2      # 20% of rows for testing, 80% for training
 RANDOM_STATE = 42    # Fixed number so results are the same every run
 CV_FOLDS = 5         # Cross-validation: split the training set into 5 parts
-RECALL_TARGET = 0.70 # Catch at least 70% of defaulters (success target in docs/project_brief.md)
+# Success targets from docs/project_brief.md, checked on the test set at the end
+RECALL_TARGET = 0.70    # Catch at least 70% of defaulters
+PRECISION_TARGET = 0.45 # At least 45% of the applicants flagged as "yes" really default
+ROC_AUC_TARGET = 0.75   # How well the model ranks defaulters above non-defaulters (0.5 = guessing)

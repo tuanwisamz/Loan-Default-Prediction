@@ -4,7 +4,19 @@ A learning project that practises the full scikit-learn workflow (exploration, p
 
 ## Status
 
-In progress. Loading, cleaning, the train/test split and the preprocessing pipeline work, and all four models train through it. The cross-validation comparison, tuning and test-set evaluation are not built yet, so there are no results to report.
+In progress. The four models are compared and tuned with stratified 5-fold cross-validation on the training set, a decision threshold is chosen for the best model, and that model is checked once on the test set. The conclusions are not written yet.
+
+## Results
+
+The best model is a tuned random forest with a decision threshold of 0.50. On the 200-row test set it meets all three success targets:
+
+| Score | Test | Target |
+|---|---|---|
+| Recall | 0.750 | ≥ 0.70 |
+| Precision | 0.536 | ≥ 0.45 |
+| ROC-AUC | 0.784 | ≥ 0.75 |
+
+It caught 45 of the 60 defaulters and wrongly flagged 39 of the 140 non-defaulters. With only 200 test rows, these scores are estimates. The tables and the confusion matrix are saved in [`results/`](results/).
 
 ## Dataset
 
@@ -33,7 +45,7 @@ load CSV → explore → clean → split → preprocess and train → compare mo
 - **Primary metric:** recall on `default = yes`.
 - **Also reported:** precision, F1, ROC-AUC and the confusion matrix.
 - **Validation:** stratified 80/20 train/test split, with stratified 5-fold cross-validation on the training set.
-- **Success targets:** recall ≥ 0.70, precision ≥ 0.45 and ROC-AUC ≥ 0.75. These are targets to test, not achieved results.
+- **Success targets:** recall ≥ 0.70, precision ≥ 0.45 and ROC-AUC ≥ 0.75 (all met on the test set; see Results).
 
 ## Getting started
 
