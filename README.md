@@ -4,7 +4,7 @@ A learning project that practises the full scikit-learn workflow (exploration, p
 
 ## Status
 
-In progress. Data loading and the train/test split work, and a dummy classifier runs as the baseline. Cleaning, preprocessing, the other models and evaluation are not built yet, so there are no results to report.
+In progress. Loading, cleaning, the train/test split and the preprocessing pipeline work, and all four models train through it. The cross-validation comparison, tuning and test-set evaluation are not built yet, so there are no results to report.
 
 ## Dataset
 

@@ -30,7 +30,7 @@ Jupyter notebooks for exploring the data. Number them in order, e.g. `01_explore
 # src
 Python code for the pipeline, one file per step. Only `train.py` is run (`python src/train.py`); the other files hold functions that it imports.
 
-- `config.py`: shared settings (data path, `random_state`, test size).
+- `config.py`: shared settings (data path, `random_state`, test size, number of cross-validation folds, recall target).
 - `data.py`: load, clean and split the data.
 - `features.py`: one-hot encoding and scaling inside a scikit-learn `Pipeline`.
 - `models.py`: create the models: dummy classifier, logistic regression, decision tree and random forest.
@@ -39,3 +39,6 @@ Python code for the pipeline, one file per step. Only `train.py` is run (`python
 
 # results
 Outputs: charts (e.g. confusion matrices) and the model comparison table.
+
+# comment method
+Use comment that the developer left, try not to rewrite it. Agents can only arrange the created comment. Do not alter it

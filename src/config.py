@@ -10,3 +10,5 @@ RESULTS_DIR = PROJECT_ROOT / "results"
 TARGET = "default"   # The column to predict (yes / no)
 TEST_SIZE = 0.2      # 20% of rows for testing, 80% for training
 RANDOM_STATE = 42    # Fixed number so results are the same every run
+CV_FOLDS = 5         # Cross-validation: split the training set into 5 parts
+RECALL_TARGET = 0.70 # Catch at least 70% of defaulters (success target in docs/project_brief.md)
