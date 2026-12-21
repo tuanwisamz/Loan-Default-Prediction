@@ -10,7 +10,14 @@ from sklearn.model_selection import GridSearchCV, StratifiedKFold, cross_val_pre
 
 from config import CV_FOLDS, PRECISION_TARGET, RANDOM_STATE, RECALL_TARGET, RESULTS_DIR, ROC_AUC_TARGET
 from data import clean_data, load_data, split_data
-from evaluate import SCORING, save_confusion_matrix, test_scores, threshold_table
+from evaluate import (
+    SCORING,
+    feature_importance_table,
+    save_confusion_matrix,
+    save_feature_importance_chart,
+    test_scores,
+    threshold_table,
+)
 from features import build_pipeline
 from models import PARAM_GRIDS, get_models
 
@@ -70,11 +77,20 @@ def main():
     
     targets = {"recall": RECALL_TARGET, "precision": PRECISION_TARGET, "roc_auc": ROC_AUC_TARGET}
     test_table = pd.DataFrame({"test": scores, "target": pd.Series(targets)}).round(3)
-    test_table["met"] = test_table["test"] >= test_table["target"]
+    # F1 has no target, so its "met" cell is left empty instead of showing False
+    test_table["met"] = (test_table["test"] >= test_table["target"]).where(test_table["target"].notna())
     print(f"\nTest set scores for {best_name}:")
     print(test_table)
     test_table.to_csv(RESULTS_DIR / "test_results.csv")
     save_confusion_matrix(y_test, test_probabilities, chosen, RESULTS_DIR / "confusion_matrix.png")
+
+    # ---- Step 4: explain the final model, for docs/conclusions.md ----
+    # This reads the test set only to explain the model. It does not change the model or the threshold.
+    importance = feature_importance_table(final_model, X_test, y_test)
+    print(f"\nFeature importance for {best_name}:")
+    print(importance)
+    importance.to_csv(RESULTS_DIR / "feature_importance.csv", index=False)
+    save_feature_importance_chart(importance, RESULTS_DIR / "feature_importance.png")
 
 
 # Runs main() only when this file is run directly, not when it is imported

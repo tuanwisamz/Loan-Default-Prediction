@@ -2,6 +2,7 @@
 .venv/
 changelog.md
 manual_command.md
+conclusions.md
 
 # Python and Jupyter cache files
 __pycache__/

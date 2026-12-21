@@ -21,6 +21,9 @@ State in bullet point the changes that you have made (Maximum 2/3/4 sentences).
 ## project_brief.md
 Contain goal, problem, tech stack etc template intended to narrow the project path.
 
+## conclusions.md
+The final write-up: what the results mean, which columns matter most, limitations and next steps.
+
 ## manual_command.md
 PowerShell commands for setting up the environment, installing packages and running the code.
 

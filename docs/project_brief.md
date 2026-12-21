@@ -64,6 +64,8 @@ Flow: load CSV → explore → clean → split → preprocess and train (pipelin
 | Create the models | `src/models.py` |
 | Train and compare | `src/train.py` (the main script) |
 | Evaluate | `src/evaluate.py` |
+| Explain (feature importance) | `src/evaluate.py` |
+| Conclusions | `docs/conclusions.md` |
 
 Shared settings (data path, `random_state`, test size) live in `src/config.py`. Run everything with `python src/train.py` from the project folder.
 

@@ -4,6 +4,7 @@ matplotlib.use("Agg")  # Save charts to files without opening a window
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from sklearn.inspection import permutation_importance
 from sklearn.metrics import (
     ConfusionMatrixDisplay,
     f1_score,
@@ -12,6 +13,8 @@ from sklearn.metrics import (
     recall_score,
     roc_auc_score,
 )
+
+from config import RANDOM_STATE
 
 SCORING = {"recall": make_scorer(recall_score, pos_label = "yes"),
         "precision": make_scorer(precision_score, pos_label = "yes", zero_division=0),
@@ -58,4 +61,28 @@ def save_confusion_matrix(y_true, probabilities, threshold, path):
     ConfusionMatrixDisplay.from_predictions(y_true, predictions, labels = ["no", "yes"])
     plt.title(f"Test set, threshold {threshold}")
     plt.savefig(path, bbox_inches="tight")
-    plt.close() 
+    plt.close()
+
+
+def feature_importance_table(pipeline, X, y):
+    """Return a table of how much the model relies on each original column, most important first.
+
+    Permutation importance: shuffle one column at a time and measure how much ROC-AUC drops.
+    A big drop means the model relies on that column. It works for any model inside the pipeline.
+    """
+    result = permutation_importance(pipeline, X, y, scoring="roc_auc", n_repeats=10, random_state=RANDOM_STATE)
+    table = pd.DataFrame({"feature": X.columns,
+                          "importance": result.importances_mean,
+                          "std": result.importances_std})
+    return table.sort_values("importance", ascending=False).round(3).reset_index(drop=True)
+
+
+def save_feature_importance_chart(table, path):
+    """Save a horizontal bar chart of the importance table to path, with the most important column at the top."""
+    rows = table.iloc[::-1]  # barh draws the first row at the bottom, so reverse to put the highest on top
+    plt.figure(figsize=(8, 6))
+    plt.barh(rows["feature"], rows["importance"], xerr=rows["std"])
+    plt.xlabel("Drop in ROC-AUC when the column is shuffled")
+    plt.title("Permutation importance (test set)")
+    plt.savefig(path, bbox_inches="tight")
+    plt.close()

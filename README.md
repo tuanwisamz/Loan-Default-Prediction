@@ -4,7 +4,7 @@ A learning project that practises the full scikit-learn workflow (exploration, p
 
 ## Status
 
-In progress. The four models are compared and tuned with stratified 5-fold cross-validation on the training set, a decision threshold is chosen for the best model, and that model is checked once on the test set. The conclusions are not written yet.
+Complete. The four models are compared and tuned with stratified 5-fold cross-validation on the training set, a decision threshold is chosen for the best model, and that model is checked once on the test set. The final model is explained with permutation feature importance (`checking_balance` matters most by far), and the write-up is in [`docs/conclusions.md`](docs/conclusions.md).
 
 ## Results
 
@@ -89,7 +89,7 @@ To explore the data, open [`notebooks/01_explore.ipynb`](notebooks/01_explore.ip
 .
 ├── dataset/
 │   └── raw/credit.csv   # Original data, never edited
-├── docs/                # Project brief and other documentation
+├── docs/                # Project brief, conclusions and other documentation
 ├── notebooks/           # Jupyter notebooks for exploring the data
 ├── results/             # Charts and the model comparison table
 ├── src/
@@ -107,3 +107,4 @@ To explore the data, open [`notebooks/01_explore.ipynb`](notebooks/01_explore.ip
 ## Documentation
 
 - [Project brief](docs/project_brief.md): problem, data, model approach and evaluation plan
+- [Conclusions](docs/conclusions.md): what the results mean, limitations and next steps
