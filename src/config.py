@@ -5,6 +5,9 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = PROJECT_ROOT / "dataset" / "raw" / "credit.csv"
 RESULTS_DIR = PROJECT_ROOT / "results"
+MODEL_PATH = PROJECT_ROOT / "models" / "final_model.joblib"  # Saved by train.py, read by predict.py
+EXAMPLE_CUSTOMERS_PATH = PROJECT_ROOT / "dataset" / "new" / "example_customers.csv"  # Default input for predict.py
+PREDICTIONS_PATH = RESULTS_DIR / "predictions.csv"  # Default output of predict.py
 
 # Data and split settings
 TARGET = "default"   # The column to predict (yes / no)

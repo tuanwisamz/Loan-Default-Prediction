@@ -2,13 +2,24 @@
 choose a decision threshold for the best model, then check it once on the test set.
 
 The test set is kept aside and used once, at the end, to check the chosen model.
+After that check, the chosen model is retrained on all rows and saved to models/ for predict.py.
 
 Run from the project folder:  python src/train.py
 """
 import pandas as pd
+from sklearn.base import clone
 from sklearn.model_selection import GridSearchCV, StratifiedKFold, cross_val_predict
 
-from config import CV_FOLDS, PRECISION_TARGET, RANDOM_STATE, RECALL_TARGET, RESULTS_DIR, ROC_AUC_TARGET
+from config import (
+    CV_FOLDS,
+    MODEL_PATH,
+    PRECISION_TARGET,
+    RANDOM_STATE,
+    RECALL_TARGET,
+    RESULTS_DIR,
+    ROC_AUC_TARGET,
+    TARGET,
+)
 from data import clean_data, load_data, split_data
 from evaluate import (
     SCORING,
@@ -19,7 +30,7 @@ from evaluate import (
     threshold_table,
 )
 from features import build_pipeline
-from models import PARAM_GRIDS, get_models
+from models import PARAM_GRIDS, get_models, make_bundle, save_model
 
 
 def main():
@@ -91,6 +102,17 @@ def main():
     print(importance)
     importance.to_csv(RESULTS_DIR / "feature_importance.csv", index=False)
     save_feature_importance_chart(importance, RESULTS_DIR / "feature_importance.png")
+
+    # ---- Step 5: retrain the chosen model on ALL rows and save it for predict.py ----
+    # Testing is finished, so the 200 test rows can now help the model learn.
+    # The settings and the threshold stay exactly as chosen above.
+    X_all = df.drop(columns=TARGET)
+    y_all = df[TARGET]
+    production_model = clone(best_pipelines[best_name]).fit(X_all, y_all)
+
+    bundle = make_bundle(production_model, X_all, chosen, best_name, best_params[best_name])
+    save_model(bundle, MODEL_PATH)
+    print(f"\nSaved {best_name} (threshold {chosen}), retrained on {len(X_all)} rows, to {MODEL_PATH}")
 
 
 # Runs main() only when this file is run directly, not when it is imported

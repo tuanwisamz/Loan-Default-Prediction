@@ -15,7 +15,8 @@ def clean_data(df):
     """Fix problems in the raw data. The steps are listed in docs/project_brief.md."""
     df = df.rename(columns={"Attribute1": "checking_balance"})  # Example of renaming a column
     df["purpose"] = df["purpose"].replace("car0" , "car")
-    df = df.drop(columns="age")  # Example of dropping columns
+    df = df.drop(columns="age", errors="ignore")  # Example of dropping columns
+    # errors="ignore": new customer files may not have an age column at all
     return df
 
 

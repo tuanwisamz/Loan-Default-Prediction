@@ -1,0 +1,6 @@
+customer_id,checking_balance,months_loan_duration,credit_history,purpose,amount,savings_balance,employment_duration,percent_of_income,years_at_residence,other_credit,housing,existing_loans_count,job,dependents,phone,default_chance,prediction
+C001,unknown,12,critical,furniture/appliances,1500,< 100 DM,> 7 years,2,4,none,own,2,skilled,1,yes,0.047,no
+C002,< 0 DM,48,poor,business,9000,< 100 DM,< 1 year,4,2,bank,rent,1,skilled,1,no,0.832,yes
+C003,1 - 200 DM,24,good,car,3500,100 - 500 DM,1 - 4 years,3,2,none,own,1,skilled,1,no,0.545,yes
+C004,> 200 DM,18,good,education,2000,unknown,4 - 7 years,2,3,none,own,1,management,2,yes,0.333,no
+C005,< 0 DM,36,perfect,renovations,6000,< 100 DM,unemployed,4,1,store,rent,1,unskilled,1,no,0.751,yes

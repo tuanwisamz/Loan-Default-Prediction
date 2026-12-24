@@ -4,6 +4,9 @@ changelog.md
 manual_command.md
 conclusions.md
 
+# Saved model, rebuilt by python src/train.py
+models/
+
 # Python and Jupyter cache files
 __pycache__/
 .ipynb_checkpoints/
